@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #FAF7F2;
+  --bar: #EFEBE4;
+  --surface: #F3EEE6;
+  --drawer: #FDFBF7;
+  --ink: #1A1716;
+  --muted: #746A5E;
+  --hairline: #DDD5C9;
+  --search: #EDE8DF;
+  --tag: #F6F1E7;
+  --btn: #0E0D0C;
+  --gold-light: #E9DCBC;
+  --gold-mid: #C2A877;
+  --gold-dark: #7F6743;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Tajawal", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+.font-ruqaa {
+  font-family: "Aref Ruqaa", serif;
+}
+
+.font-body {
+  font-family: "Tajawal", system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rail garment 3D turn & hover transitions */
+.rail-garment {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.rail-garment.is-hovered {
+  z-index: 15;
+}
+
+.rail-garment.is-hidden-for-qv {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rail-sway {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.rail-lift {
+  transform-origin: 0 0;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.rail-garment.is-hovered .rail-lift {
+  transform: translateY(calc(12 * var(--u))) scale(1.18);
+}
+
+.rail-face {
+  position: absolute;
+  top: 0;
+  background-repeat: no-repeat;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.rail-face-side {
+  transform: rotateY(0deg);
+  transition: transform 0.16s cubic-bezier(0, 0, 0.3, 1) 0.14s;
+}
+
+.rail-face-front {
+  transform: rotateY(90deg);
+  transition: transform 0.16s cubic-bezier(0.5, 0, 1, 1) 0s;
+}
+
+.rail-garment.is-hovered .rail-face-side {
+  transform: rotateY(-90deg);
+  transition: transform 0.16s cubic-bezier(0.5, 0, 1, 1) 0s;
+}
+
+.rail-garment.is-hovered .rail-face-front {
+  transform: rotateY(0deg);
+  transition: transform 0.16s cubic-bezier(0, 0, 0.3, 1) 0.14s;
+}
+
+/* Hide scrollbars cleanly for horizontal category rails on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Badge pop & bag bounce */
+@keyframes badgePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bagBounce {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.22) rotate(-6deg); }
+  70% { transform: scale(0.94) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes drawerRowIn {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-badge-pop {
+  animation: badgePop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.animate-bag-bounce {
+  animation: bagBounce 0.52s ease-out;
+}
+
+.animate-drawer-row {
+  animation: drawerRowIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-spinner {
+  animation: spinSlow 0.7s linear infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

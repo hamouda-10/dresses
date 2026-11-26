@@ -1,0 +1,6 @@
+{
+  "name": "دار فيريل — أتيليه تأجير الفساتين الفاخرة في مصر",
+  "description": "أكبر منصة وأتيليه لتأجير فساتين الزفاف والخطوبة والسهرة وسواريه المحجبات في مصر مع دفع مصري متكامل وتوصيل لجميع المحافظات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
